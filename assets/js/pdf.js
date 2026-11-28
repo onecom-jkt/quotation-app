@@ -198,6 +198,10 @@ export async function buildPdf({ doc, s, type, qrUrl }) {
     const leftW = 80 * MM;
     const metaW = 60 * MM;
     const metaX = M.x + W - metaW;
+    const title = 'INVOICE';
+    const sp = 3;
+    const titleW = width(title, TB, 17) + sp * (title.length - 1);
+    const titleX = M.x + (W - titleW) / 2; // tepat di tengah halaman
     const logo = await embedLogo(pdf, s.logo_data);
     let lw = 0;
     let lhg = 0;
@@ -208,13 +212,15 @@ export async function buildPdf({ doc, s, type, qrUrl }) {
       page.drawImage(logo, { x: M.x, y: PAGE.h - y - lhg, width: lw, height: lhg });
     }
     const coX = M.x + (logo ? lw + 3 * MM : 0);
-    const name = para(s.company_name, TB, 13, M.x + leftW - coX);
+    const name = para(s.company_name, TB, 13, titleX - 10 - coX); // tidak menabrak judul
     const headH = Math.max(lhg, heightOf(name));
     draw(name, coX, y + Math.max(0, (headH - heightOf(name)) / 2));
+    // tanpa logo yang cukup tinggi, alamat dipersempit supaya tidak menyentuh judul
+    const infoW = headH >= lh(17) ? leftW : titleX - 10 - M.x;
     const info = fit((size) => [
-      ...(s.address ? para(s.address, T, size, leftW) : []),
-      ...(s.phone ? para('Telp : ' + s.phone, T, size, leftW) : []),
-      ...(s.email ? para('Email : ' + s.email, T, size, leftW) : []),
+      ...(s.address ? para(s.address, T, size, infoW) : []),
+      ...(s.phone ? para('Telp : ' + s.phone, T, size, infoW) : []),
+      ...(s.email ? para('Email : ' + s.email, T, size, infoW) : []),
     ], 9.5, 8, 5);
     let ly = y + headH + 2 * MM;
     ly += draw(info, M.x, ly) + 4 * MM;
@@ -231,10 +237,7 @@ export async function buildPdf({ doc, s, type, qrUrl }) {
     text(':', custX - 10, ly, { font: T });
     ly += draw(cust, custX, ly);
 
-    const sp = 3;
-    const title = 'INVOICE';
-    const titleW = width(title, TB, 17) + sp * (title.length - 1);
-    let tx = M.x + leftW + (W - leftW - metaW - titleW) / 2;
+    let tx = titleX;
     for (const ch of title) { text(ch, tx, y, { font: TB, size: 17 }); tx += width(ch, TB, 17) + sp; }
 
     const meta = [['Number', doc.number], ['Inv. Date', tglIndo(doc.issue_date)], ['Payment Term', paymentTerm(doc)],

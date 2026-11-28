@@ -181,14 +181,16 @@ select.status.info { background: var(--info-bg); color: var(--info); }
 /* ---------- Invoice ---------- */
 .sheet.inv { font-family: "Times New Roman", "Liberation Serif", Times, serif; color: #000; }
 .sheet.inv table { border-collapse: collapse; }
-.sheet .inv-top { display: grid; grid-template-columns: 80mm 1fr 60mm; gap: 3mm; align-items: start; }
+.sheet .inv-top { position: relative; display: grid; grid-template-columns: 72mm 60mm; justify-content: space-between; align-items: start; }
 .sheet .inv-co { display: flex; align-items: center; gap: 3mm; overflow-wrap: anywhere; }
 .sheet .inv-co b { font-size: 13pt; }
 .sheet .inv-info { margin-top: 2mm; font-size: 9.5pt; overflow-wrap: anywhere; }
 .sheet .inv-info.small, .sheet .inv-cust-info.small { font-size: 8pt; }
 .sheet .inv-co .logo { max-width: 24mm; max-height: 20mm; object-fit: contain; flex: none; }
 .sheet .inv-cust { display: grid; grid-template-columns: auto auto 1fr; gap: 3mm; margin-top: 5mm; }
-.sheet.inv h1 { font-size: 17pt; letter-spacing: 3px; text-align: center; }
+/* judul tepat di tengah halaman; padding kiri mengimbangi jarak huruf setelah huruf terakhir */
+.sheet.inv h1 { position: absolute; top: 0; left: 0; right: 0; margin: 0; padding-left: 3px; font-size: 17pt; letter-spacing: 3px; text-align: center; pointer-events: none; }
+.sheet .inv-co b { max-width: 40mm; }
 .sheet .inv-meta td { padding: 0 1.5mm 0 0; vertical-align: top; }
 .sheet .inv-items { width: 100%; table-layout: fixed; margin-top: 7mm; font-size: 9pt; border-top: 1px dashed #000; }
 .sheet .inv-items th { font-weight: 400; padding: 1.2mm 1mm; vertical-align: middle; }
